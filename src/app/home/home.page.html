@@ -1,32 +1,47 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
+  <ion-toolbar color="primary">
     <ion-title>
-      News App
+      <ion-icon name="newspaper" class="title-icon"></ion-icon> News Hub
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">News App</ion-title>
+    <ion-toolbar color="primary">
+      <ion-title size="large">
+        <ion-icon name="newspaper" class="title-icon"></ion-icon> News Hub
+      </ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Bienvenido a la App de Noticias</strong>
-    <p>Aplicación móvil para consumo de noticias con gestión de usuarios</p>
+  <div class="welcome-card">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Bienvenido a News Hub</ion-card-title>
+        <ion-card-subtitle>Tu aplicación de noticias personal</ion-card-subtitle>
+      </ion-card-header>
 
-    <ion-button routerLink="/login" expand="block" fill="solid" shape="round">
-      Iniciar Sesión
-    </ion-button>
+      <ion-card-content>
+        <p>Mantente informado con las últimas noticias y gestiona tu perfil de usuario</p>
+        
+        <div class="action-buttons">
+          <ion-button routerLink="/login" expand="block" fill="solid" shape="round" class="custom-btn">
+            <ion-icon slot="start" name="log-in"></ion-icon>
+            Iniciar Sesión
+          </ion-button>
 
-    <ion-button routerLink="/register" expand="block" fill="outline" shape="round">
-      Registrarse
-    </ion-button>
+          <ion-button routerLink="/register" expand="block" fill="outline" shape="round" class="custom-btn">
+            <ion-icon slot="start" name="person-add"></ion-icon>
+            Registrarse
+          </ion-button>
 
-    <ion-button routerLink="/news" expand="block" fill="clear" shape="round">
-      Ver Noticias
-    </ion-button>
+          <ion-button routerLink="/news" expand="block" fill="clear" shape="round" class="custom-btn">
+            <ion-icon slot="start" name="list"></ion-icon>
+            Explorar Noticias
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
   </div>
 </ion-content>

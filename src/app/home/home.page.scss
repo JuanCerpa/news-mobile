@@ -1,28 +1,33 @@
-#container {
-  text-align: center;
+.welcome-card {
+  padding: 20px;
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  max-width: 400px;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.title-icon {
+  vertical-align: sub;
+  margin-right: 8px;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-  color: #8c8c8c;
-  margin: 0;
+.custom-btn {
+  margin: 12px 0;
 }
 
-#container a {
-  text-decoration: none;
+ion-card-title {
+  font-weight: 600;
 }
 
-ion-button {
-  margin: 10px;
+ion-card-subtitle {
+  margin-top: 8px;
+  color: #3880ff;
+}
+
+ion-card-content p {
+  color: #6c757d;
+  margin: 20px 0;
+  line-height: 1.5;
 }

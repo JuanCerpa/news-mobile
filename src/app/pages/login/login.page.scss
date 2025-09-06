@@ -1,81 +1,176 @@
 .login-container {
-  max-width: 400px;
+  max-width: 420px;
   margin: 0 auto;
-  padding: 25px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  padding: 32px 24px;
+  background: var(--ion-color-background);
+  border-radius: var(--app-border-radius-lg);
+  box-shadow: var(--app-shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
 }
 
 .logo-section {
   text-align: center;
-  margin-bottom: 35px;
+  margin-bottom: 40px;
 
   ion-icon {
-    font-size: 68px;
-    margin-bottom: 15px;
-    color: #6c5ce7;
+    font-size: 80px;
+    margin-bottom: 20px;
+    background: var(--app-gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   h1 {
-    font-size: 26px;
+    font-size: 2rem;
     font-weight: 700;
-    margin: 15px 0 10px 0;
-    color: #2d3436;
-    letter-spacing: 0.5px;
+    margin: 20px 0 12px 0;
+    color: var(--ion-color-dark);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
   p {
-    color: #636e72;
-    font-size: 15px;
+    color: var(--ion-color-medium);
+    font-size: 1rem;
     margin: 0;
-    line-height: 1.4;
+    line-height: 1.5;
+    font-weight: 400;
   }
 }
 
 .form-item {
-  margin-bottom: 22px;
-  --border-radius: 10px;
-  --border-width: 1.5px;
-  --border-color: #dfe6e9;
-  --background: #f8f9fa;
-  --padding-start: 16px;
+  margin-bottom: 24px;
+  --border-radius: var(--app-border-radius-sm);
+  --border-width: 1px;
+  --border-color: var(--ion-color-step-200);
+  --background: var(--ion-color-step-50);
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --inner-padding-end: 0;
+  transition: all 0.2s ease;
+
+  &.item-has-focus {
+    --border-color: var(--ion-color-primary);
+    --border-width: 2px;
+    --background: var(--ion-color-background);
+    transform: translateY(-1px);
+    box-shadow: var(--app-shadow-sm);
+  }
+
+  &:hover:not(.item-has-focus) {
+    --border-color: var(--ion-color-step-300);
+  }
 }
 
 .login-button {
-  margin: 25px 0 15px 0;
-  --border-radius: 10px;
-  height: 50px;
+  margin: 32px 0 20px 0;
+  --border-radius: var(--app-border-radius-sm);
+  height: 56px;
   font-weight: 600;
-  --background: #6c5ce7;
-  --background-activated: #5649c9;
-  --background-focused: #5649c9;
-  --box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
-  font-size: 16px;
+  font-size: 1.1rem;
+  --background: var(--app-gradient-primary);
+  --background-activated: var(--ion-color-primary-shade);
+  --background-focused: var(--ion-color-primary-shade);
+  --box-shadow: var(--app-shadow-md);
   text-transform: none;
+  letter-spacing: 0.025em;
+  transition: all 0.2s ease;
+
+  &:hover {
+    --box-shadow: var(--app-shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
 }
 
 .register-section {
   text-align: center;
-  margin-top: 25px;
-  padding-top: 15px;
-  border-top: 1px solid #eaeaea;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ion-color-step-100);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: var(--app-gradient-primary);
+  }
 
   p {
-    color: #636e72;
-    margin-bottom: 10px;
-    font-size: 14px;
+    color: var(--ion-color-medium);
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
   }
   
   a {
-    color: #6c5ce7;
+    color: var(--ion-color-primary);
     text-decoration: none;
     font-weight: 600;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--ion-color-primary-shade);
+      text-decoration: underline;
+    }
   }
 }
 
 ion-note {
-  font-size: 13px;
-  margin-top: 5px;
-  color: #e17055;
+  font-size: 0.8rem;
+  margin-top: 8px;
+  color: var(--ion-color-danger);
+  font-weight: 500;
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .login-container {
+    background: var(--ion-color-step-50);
+    border: 1px solid var(--ion-color-step-100);
+  }
+
+  .logo-section h1 {
+    color: var(--ion-color-light);
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    margin: 16px;
+    padding: 24px 20px;
+  }
+
+  .logo-section {
+    margin-bottom: 32px;
+
+    ion-icon {
+      font-size: 64px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+    }
+  }
 }
