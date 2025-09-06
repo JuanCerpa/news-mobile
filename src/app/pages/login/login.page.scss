@@ -1,0 +1,81 @@
+.login-container {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 35px;
+
+  ion-icon {
+    font-size: 68px;
+    margin-bottom: 15px;
+    color: #6c5ce7;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 15px 0 10px 0;
+    color: #2d3436;
+    letter-spacing: 0.5px;
+  }
+
+  p {
+    color: #636e72;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.4;
+  }
+}
+
+.form-item {
+  margin-bottom: 22px;
+  --border-radius: 10px;
+  --border-width: 1.5px;
+  --border-color: #dfe6e9;
+  --background: #f8f9fa;
+  --padding-start: 16px;
+}
+
+.login-button {
+  margin: 25px 0 15px 0;
+  --border-radius: 10px;
+  height: 50px;
+  font-weight: 600;
+  --background: #6c5ce7;
+  --background-activated: #5649c9;
+  --background-focused: #5649c9;
+  --box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+  font-size: 16px;
+  text-transform: none;
+}
+
+.register-section {
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #eaeaea;
+
+  p {
+    color: #636e72;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  
+  a {
+    color: #6c5ce7;
+    text-decoration: none;
+    font-weight: 600;
+  }
+}
+
+ion-note {
+  font-size: 13px;
+  margin-top: 5px;
+  color: #e17055;
+}
